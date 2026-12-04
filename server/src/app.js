@@ -24,7 +24,7 @@ app.use(
       callback(new Error(`CORS: origin "${origin}" not allowed`));
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning'],
     credentials: true,
     preflightContinue: false,   // let cors() respond to OPTIONS automatically
     optionsSuccessStatus: 204,  // some browsers choke on 200 for OPTIONS

@@ -5,6 +5,9 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  // ngrok's free tier answers browser GET requests with an HTML warning page unless this
+  // header is present (it never reaches the server otherwise). Harmless on other hosts.
+  config.headers["ngrok-skip-browser-warning"] = "true";
   const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
