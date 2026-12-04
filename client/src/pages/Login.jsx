@@ -63,8 +63,6 @@ export default function Login() {
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans select-none flex flex-col justify-between p-4 sm:p-6 transition-colors duration-200 relative overflow-hidden">
       
       {/* Background soft ambient orbs */}
-      <div className="absolute top-10 left-10 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header Controls */}
       <div className="max-w-6xl w-full mx-auto flex items-center justify-between z-10">
@@ -92,7 +90,7 @@ export default function Login() {
           {/* Brand Header */}
           <div className="text-center mb-6 space-y-2">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 text-white font-bold text-xl shadow-lg shadow-indigo-500/25 mb-1">
-              ⁕
+              N
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Welcome Back
@@ -112,7 +110,7 @@ export default function Login() {
 
             {/* Email */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                 Email Address
               </label>
               <div className="relative">
@@ -130,7 +128,7 @@ export default function Login() {
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                 Password
               </label>
               <div className="relative">

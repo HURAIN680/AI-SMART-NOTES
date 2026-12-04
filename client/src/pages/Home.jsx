@@ -1,25 +1,34 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Brain,
-  Sparkles,
-  Zap,
-  Shield,
-  Cloud,
-  ArrowRight,
-  CheckCircle2,
-  Users,
-  Layout,
-  Lock,
-  Star,
-  PenTool,
-  Search,
-  ChevronRight,
-  Moon,
-  Sun,
-  Layers,
-  FileText
-} from "lucide-react";
+import { Moon, Sun, Star, Lock, Folder, Send } from "lucide-react";
+
+const FEATURES = [
+  {
+    id: "folders",
+    name: "Notes in folders",
+    line: "Nest folders as deep as you like, tag notes, and search them all from one box.",
+  },
+  {
+    id: "canvas-row",
+    name: "A shared canvas",
+    line: "Sticky notes, freehand drawing and live cursors, with friends on the same board.",
+  },
+  {
+    id: "copilot",
+    name: "Ask Copilot",
+    line: "Ask a question and get an answer grounded in your own notes, only when you want one.",
+  },
+  {
+    id: "security",
+    name: "PIN locks",
+    line: "Put a PIN on any note that is private. It stays shut until you open it.",
+  },
+  {
+    id: "share",
+    name: "Share links",
+    line: "Send a single note to anyone with a link. They read it without signing in.",
+  },
+];
 
 export default function Home() {
   const navigate = useNavigate();
@@ -54,199 +63,205 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans select-none overflow-x-hidden transition-colors duration-200">
-      
-      {/* Top Navbar */}
-      <nav className="fixed top-0 inset-x-0 z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate("/")}>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center font-bold text-base shadow-md shadow-indigo-500/20">
-              ⁕
-            </div>
-            <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">
-              AI Smart Notes
-            </span>
-          </div>
+    <div className="lp">
+      {/* Nav */}
+      <header className="lp-rule border-t-0 border-b border-[var(--rule)] dark:border-slate-800 sticky top-0 z-40 bg-[var(--paper)] dark:bg-slate-950">
+        <div className="lp-wrap h-16 flex items-center justify-between gap-6">
+          <button
+            onClick={() => navigate("/")}
+            className="font-display text-xl text-[var(--ink)] dark:text-slate-50"
+          >
+            AI Smart Notes
+          </button>
 
-          {/* Nav Links */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
-            <a href="#features" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Features</a>
-            <a href="#canvas" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1.5">
-              <span>Collab Canvas</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold">New</span>
-            </a>
-            <a href="#security" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Security</a>
-          </div>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Sections">
+            <a href="#features" className="lp-link">Features</a>
+            <a href="#canvas" className="lp-link">Canvas</a>
+            <a href="#security" className="lp-link">Security</a>
+          </nav>
 
-          {/* Action buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="p-2 rounded-full text-[var(--muted)] hover:bg-[var(--paper-2)] dark:hover:bg-slate-800"
+              aria-label="Toggle theme"
               title="Toggle theme"
             >
-              {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-
-            <button
-              onClick={() => navigate("/login")}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            >
-              Sign In
+            <button onClick={() => navigate("/login")} className="lp-btn hidden sm:inline-flex">
+              Sign in
             </button>
-
-            <button
-              onClick={handleGetStarted}
-              className="px-4 sm:px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-indigo-500/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-1.5"
-            >
-              <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+            <button onClick={handleGetStarted} className="lp-btn lp-btn--primary">
+              Get started
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 max-w-7xl mx-auto text-center relative">
-        {/* Glow backdrop blur orbs */}
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-pink-500/20 blur-3xl -z-10 rounded-full pointer-events-none" />
-
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
-          <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-          <span>Next-Gen Smart Workspace & Collaborative Canvas</span>
+      {/* Hero */}
+      <section className="lp-wrap py-12 md:py-20 grid gap-12 lg:gap-16 items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h1 className="text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.02] mb-6">
+            Notes that stay in order.
+          </h1>
+          <p className="text-lg max-w-[34ch] mb-8 text-[var(--ink-2)] dark:text-slate-300">
+            Folders, a shared canvas, and an assistant that reads your notes.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button onClick={handleGetStarted} className="lp-btn lp-btn--primary">
+              Open your notes
+            </button>
+            <button onClick={() => navigate("/canvas")} className="lp-btn">
+              Try the canvas
+            </button>
+          </div>
         </div>
 
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-6 max-w-4xl mx-auto">
-          Capture notes faster. <br />
-          <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">
-            Think, organize & collaborate.
-          </span>
-        </h1>
+        {/* The notebook page: built from the app's own note types */}
+        <figure className="m-0">
+          <div className="lp-sheet p-5 sm:p-7 grid gap-6 sm:grid-cols-[150px_minmax(0,1fr)]">
+            <ul className="hidden sm:flex flex-col gap-1 text-sm m-0 p-0 list-none">
+              {["Inbox", "Ideas", "Research", "Drafts"].map((f, i) => (
+                <li
+                  key={f}
+                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] ${
+                    i === 1 ? "bg-[var(--tint-moss)] text-[var(--ink)] dark:text-slate-50 font-medium" : "text-[var(--muted)]"
+                  }`}
+                >
+                  <Folder className="w-3.5 h-3.5" />
+                  {f}
+                </li>
+              ))}
+            </ul>
 
-        <p className="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Smart notes with multi-folder workspace trees, and an infinite collaborative canvas where you can brainstorm simultaneously with friends — plus an Ask Copilot assistant for quick answers.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-16">
-          <button
-            onClick={handleGetStarted}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/35 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2"
-          >
-            <span>Open Smart Dashboard</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => navigate("/canvas")}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-md hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2"
-          >
-            <PenTool className="w-4 h-4 text-indigo-500" />
-            <span>Launch Canvas Whiteboard</span>
-          </button>
-        </div>
-
-        {/* Dashboard Preview Window (macOS Glass Frame) */}
-        <div className="relative mx-auto max-w-5xl rounded-3xl p-2 sm:p-3 bg-gradient-to-b from-white/80 via-white/50 to-white/20 dark:from-slate-800/80 dark:via-slate-900/50 dark:to-slate-950/20 backdrop-blur-2xl border border-white/60 dark:border-slate-700/60 shadow-2xl shadow-indigo-500/10">
-          <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-inner">
-            {/* macOS titlebar */}
-            <div className="px-4 py-3 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400">cansaas.io — AI Smart Notes & Collab Workspace</span>
-              <div className="w-12"></div>
-            </div>
-
-            {/* Preview Content Grid */}
-            <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
-              <div className="p-4 rounded-xl bg-slate-800/90 border border-t-[3px] border-t-orange-400 border-slate-700 space-y-2">
-                <span className="text-[10px] font-bold text-orange-400 uppercase">💡 Ideas</span>
-                <h4 className="font-bold text-white text-sm">Product Strategy 2026</h4>
-                <p className="text-xs text-slate-400">• Optional AI summaries on demand<br />• Multi-cursor live collaboration</p>
+            <div className="grid gap-3">
+              <div className="lp-note">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-xl text-[var(--ink)] dark:text-slate-50">Reading list</h3>
+                  <Star className="w-4 h-4 text-amber-500 fill-amber-400 shrink-0 mt-1" />
+                </div>
+                <p className="text-sm mt-1.5 text-[var(--muted)] dark:text-slate-400">
+                  Three papers on spaced repetition, one chapter to finish before Friday.
+                </p>
+                <div className="flex gap-2 mt-3">
+                  <span className="lp-tab">study</span>
+                  <span className="lp-tab lp-tab--clay">this week</span>
+                </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-800/90 border border-t-[3px] border-t-sky-400 border-slate-700 space-y-2">
-                <span className="text-[10px] font-bold text-sky-400 uppercase">🔍 Research</span>
-                <h4 className="font-bold text-white text-sm">User Experience Studies</h4>
-                <p className="text-xs text-slate-400">• 3-column Dribbble glass dashboard<br />• Fast search with real-time tags</p>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="lp-note">
+                  <h3 className="text-lg text-[var(--ink)] dark:text-slate-50">Project outline</h3>
+                  <ul className="text-sm mt-1.5 pl-4 list-disc text-[var(--muted)] dark:text-slate-400">
+                    <li>Scope the first release</li>
+                    <li>List open questions</li>
+                  </ul>
+                </div>
+                <div className="lp-note">
+                  <h3 className="text-lg text-[var(--ink)] dark:text-slate-50">Bank details</h3>
+                  <p className="text-sm mt-1.5 flex items-center gap-2 text-[var(--muted)] dark:text-slate-400">
+                    <Lock className="w-3.5 h-3.5" />
+                    Locked with a PIN
+                  </p>
+                </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-800/90 border border-t-[3px] border-t-emerald-400 border-slate-700 space-y-2">
-                <span className="text-[10px] font-bold text-emerald-400 uppercase">📝 Drafts</span>
-                <h4 className="font-bold text-white text-sm">Infinite Collab Board</h4>
-                <p className="text-xs text-slate-400">• Live friends cursor indicator<br />• Sticky notes & freehand drawings</p>
+              <div className="flex items-center gap-2 rounded-full border border-[var(--rule-2)] dark:border-slate-600 pl-4 pr-1.5 py-1.5 text-sm text-[var(--muted)] dark:text-slate-400 bg-[var(--color-white)] dark:bg-slate-900">
+                <span className="flex-1 truncate">What did I plan for the first release?</span>
+                <span className="grid place-items-center w-8 h-8 rounded-full bg-[var(--accent)] text-[var(--accent-ink)]">
+                  <Send className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
+          </div>
+          <figcaption className="mt-3 text-sm text-[var(--muted)] dark:text-slate-400" style={{ fontFamily: "'Newsreader', ui-serif, Georgia, serif" }}>
+            Sample notes in the dashboard.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* What is inside */}
+      <section id="features" className="lp-wrap py-16 md:py-24 grid gap-10 lg:gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <h2 className="text-4xl sm:text-5xl leading-[1.05] max-w-[14ch]">Everything a notebook needs.</h2>
+        <ul className="m-0 p-0 list-none border-t border-[var(--rule-2)] dark:border-slate-600">
+          {FEATURES.map((f) => (
+            <li
+              key={f.id}
+              id={f.id === "security" ? "security" : undefined}
+              className="grid gap-1 sm:gap-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] py-5 border-b border-[var(--rule)] dark:border-slate-800"
+            >
+              <h3 className="text-2xl text-[var(--ink)] dark:text-slate-50">{f.name}</h3>
+              <p className="text-[var(--muted)] dark:text-slate-400">{f.line}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Canvas */}
+      <section id="canvas" className="lp-rule">
+        <div className="lp-wrap py-16 md:py-24 grid gap-12 lg:gap-16 items-center lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <figure className="m-0 order-2 lg:order-1">
+            <div
+              className="relative h-[340px] sm:h-[400px] rounded-[6px] border border-[var(--rule)] dark:border-slate-700 bg-[var(--paper-2)] dark:bg-slate-900 overflow-hidden"
+              style={{
+                backgroundImage: "radial-gradient(var(--rule-2) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+              }}
+            >
+              <div className="absolute left-[6%] top-[12%] w-[38%] min-w-[130px] p-4 bg-orange-100 text-slate-800 rounded-[3px] shadow-sm -rotate-2 text-sm">
+                Launch checklist
+              </div>
+              <div className="absolute left-[44%] top-[34%] w-[34%] min-w-[120px] p-4 bg-sky-100 text-slate-800 rounded-[3px] shadow-sm rotate-1 text-sm">
+                Who owns the demo?
+              </div>
+              <div className="absolute left-[14%] top-[62%] w-[36%] min-w-[120px] p-4 bg-emerald-100 text-slate-800 rounded-[3px] shadow-sm rotate-2 text-sm">
+                Ideas for the next sprint
+              </div>
+              <svg className="absolute right-[8%] top-[10%] w-[26%]" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+                <path d="M6 58 C 22 8, 44 8, 52 40 S 82 74, 114 16" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+              <div className="absolute left-[66%] top-[58%] flex items-start gap-1">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M2 2 L15 8 L9 10 L7 16 Z" fill="var(--ink)" />
+                </svg>
+                <span className="mt-3 px-2 py-0.5 rounded-full text-xs bg-[var(--ink)] text-[var(--accent-ink)]">A friend</span>
+              </div>
+            </div>
+            <figcaption className="mt-3 text-sm text-[var(--muted)] dark:text-slate-400" style={{ fontFamily: "'Newsreader', ui-serif, Georgia, serif" }}>
+              The canvas, with a friend’s cursor on the board.
+            </figcaption>
+          </figure>
+
+          <div className="order-1 lg:order-2">
+            <h2 className="text-4xl sm:text-5xl leading-[1.05] mb-5 max-w-[12ch]">Think together on one board.</h2>
+            <p className="mb-7 max-w-[36ch] text-[var(--ink-2)] dark:text-slate-300">
+              Add a friend and brainstorm at the same time.
+            </p>
+            <button onClick={() => navigate("/canvas")} className="lp-btn">
+              Open the canvas
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Feature Highlights Grid */}
-      <section id="features" className="py-20 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border-y border-slate-200/80 dark:border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Designed for Speed, Privacy & Collaboration
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-              Everything you need to capture inspiration, organize projects, and brainstorm with your team.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Feature 1: Optional AI */}
-            <div className="p-7 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 hover:shadow-xl hover:-translate-y-1 transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
-                <Brain className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Ask Copilot Assistant
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Ask questions and get instant answers grounded in your notes whenever you need a hand.
-              </p>
-            </div>
-
-            {/* Feature 2: Infinite Collab Canvas */}
-            <div id="canvas" className="p-7 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 hover:shadow-xl hover:-translate-y-1 transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                Simultaneous Collab Canvas
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Add friends and brainstorm together on a live freeform canvas with colorful sticky notes, freehand drawing, and live cursor indicators.
-              </p>
-            </div>
-
-            {/* Feature 3: Security & PIN */}
-            <div id="security" className="p-7 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 hover:shadow-xl hover:-translate-y-1 transition-all space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold">
-                <Lock className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                PIN Code Note Locking
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Protect sensitive ideas, passwords, and private reflections with custom numerical PIN encryption and secure instant locking.
-              </p>
-            </div>
+      {/* Closing band */}
+      <section className="lp-band">
+        <div className="lp-wrap py-16 md:py-24 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-end">
+          <h2 className="text-4xl sm:text-6xl leading-[1.03] max-w-[16ch]">Start with one note.</h2>
+          <div>
+            <button onClick={handleGetStarted} className="lp-btn lp-btn--primary">
+              Get started
+            </button>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-800 dark:text-slate-200">AI Smart Notes</span>
-            <span>— Intelligent Workspace & Collab Canvas</span>
-          </div>
-          <p>© 2026 AI Smart Notes. All rights reserved.</p>
-        </div>
+      <footer className="lp-wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[var(--muted)] dark:text-slate-400">
+        <span className="font-display text-lg text-[var(--ink)] dark:text-slate-50">AI Smart Notes</span>
+        <span>© 2026 AI Smart Notes</span>
       </footer>
-
     </div>
   );
 }

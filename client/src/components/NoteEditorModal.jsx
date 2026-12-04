@@ -112,7 +112,7 @@ export default function NoteEditorModal({
         {/* Modal Top Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-shrink-0">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 truncate">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-400 truncate">
               {isEdit ? "Edit Note" : "New Note"}
             </span>
 

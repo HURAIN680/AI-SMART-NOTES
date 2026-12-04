@@ -1,83 +1,221 @@
+/* Hallmark · shape: app + landing · genre: editorial · theme: Garden (deal 3/3, seed notes-app-folders-collaborative-423e·d1553f24·2026-12-04·r0) · redesign: full
+ * nav: kept in the app, edge-aligned on the landing · signature: the notebook page in the landing hero, built from the app's own note types · states: hover, focus-visible, disabled
+ * axes: light/roman-serif/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, the in-app screens keep their old composition and only take the new system; a full recomposition of Notes and Canvas is a separate pass */
 @import "tailwindcss";
 
-/* Enable class-based dark mode — theme.js toggles the `dark` class on <html> */
+/* Class-based dark mode — theme.js toggles the `dark` class on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The tokens. Every colour and face on the page comes through here. */
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color-scheme: light;
+  --paper: oklch(95.8% 0.024 90);
+  --paper-2: oklch(92.6% 0.030 90);
+  --paper-3: oklch(89% 0.034 90);
+  --ink: oklch(23% 0.050 152);
+  --ink-2: oklch(33% 0.048 150);
+  --muted: oklch(46% 0.034 142);
+  --rule: oklch(83% 0.024 112);
+  --rule-2: oklch(68% 0.042 138);
+  --accent: oklch(46% 0.135 142);
+  --accent-2: oklch(86% 0.075 128);
+  --accent-ink: oklch(97% 0.015 95);
+  --tint-moss: oklch(46% 0.135 142 / 0.11);
+  --tint-clay: oklch(54% 0.140 46 / 0.10);
+  --accent-hover: oklch(40% 0.12 143);
+  --accent-2-hover: oklch(91% 0.07 128);
+  --clay: oklch(46% 0.14 46);
+  --clay-2: oklch(80% 0.1 46);
+  --scroll: oklch(54% 0.034 140 / 0.35);
+  --scroll-hover: oklch(54% 0.034 140 / 0.6);
+  --font-display-face: "Vollkorn", ui-serif, Georgia, serif;
+  --font-body-face: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 180ms;
 }
 
-/* Custom smooth scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/*
+ * Tailwind palette remap. The app's existing utility classes (slate, indigo,
+ * purple, pink) now resolve to warm oat neutrals, a deep-ink scale and one
+ * leaf-green accent, so every screen takes the system without a rewrite.
+ */
+@theme {
+  --font-sans: var(--font-body-face);
+  --font-display: var(--font-display-face);
+
+  --color-white: oklch(98.6% 0.010 95);
+  --color-black: oklch(14% 0.040 153);
+
+  --color-slate-50: oklch(97.4% 0.014 92);
+  --color-slate-100: oklch(95.6% 0.020 92);
+  --color-slate-200: oklch(90.5% 0.026 100);
+  --color-slate-300: oklch(83% 0.026 112);
+  --color-slate-400: oklch(68% 0.030 130);
+  --color-slate-500: oklch(54% 0.034 140);
+  --color-slate-600: oklch(45% 0.036 145);
+  --color-slate-700: oklch(36% 0.040 148);
+  --color-slate-800: oklch(27% 0.042 150);
+  --color-slate-900: oklch(21% 0.045 152);
+  --color-slate-950: oklch(16.5% 0.040 153);
+
+  --color-indigo-50: oklch(96.5% 0.030 128);
+  --color-indigo-100: oklch(93.5% 0.050 128);
+  --color-indigo-200: oklch(88% 0.075 128);
+  --color-indigo-300: oklch(80% 0.100 133);
+  --color-indigo-400: oklch(68% 0.130 140);
+  --color-indigo-500: oklch(56% 0.140 141);
+  --color-indigo-600: oklch(46% 0.135 142);
+  --color-indigo-700: oklch(40% 0.120 144);
+  --color-indigo-800: oklch(33% 0.100 146);
+  --color-indigo-900: oklch(27% 0.080 148);
+  --color-indigo-950: oklch(20% 0.060 150);
+
+  /* purple and pink were the second and third stops of the old gradient;
+     they stay as muted category colours: plum and clay */
+  --color-purple-50: oklch(96% 0.014 330);
+  --color-purple-100: oklch(92% 0.026 330);
+  --color-purple-200: oklch(86% 0.045 330);
+  --color-purple-400: oklch(66% 0.085 330);
+  --color-purple-500: oklch(55% 0.100 330);
+  --color-purple-600: oklch(47% 0.100 330);
+  --color-purple-700: oklch(40% 0.090 330);
+  --color-purple-950: oklch(22% 0.050 330);
+  --color-pink-50: oklch(96% 0.020 40);
+  --color-pink-100: oklch(92% 0.040 40);
+  --color-pink-400: oklch(70% 0.120 38);
+  --color-pink-500: oklch(62% 0.140 38);
+  --color-pink-600: oklch(54% 0.140 38);
+  --color-pink-950: oklch(24% 0.060 38);
+
+  /* flat paper: soft, short shadows only */
+  --shadow-xs: 0 0 0 1px oklch(23% 0.05 152 / 0.04);
+  --shadow-sm: 0 1px 2px oklch(23% 0.05 152 / 0.06);
+  --shadow-md: 0 2px 8px oklch(23% 0.05 152 / 0.08);
+  --shadow-lg: 0 6px 20px oklch(23% 0.05 152 / 0.09);
+  --shadow-xl: 0 10px 30px oklch(23% 0.05 152 / 0.10);
+  --shadow-2xl: 0 16px 44px oklch(23% 0.05 152 / 0.12);
+
+  /* one radius family, close to the paper's 4px */
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+html, body { overflow-x: clip; }
+
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-body-face);
+  font-variant-numeric: oldstyle-nums;
+  caret-color: var(--accent);
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4);
-  border-radius: 9999px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.4);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.7);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.7);
-}
-
-/* Smooth transition defaults */
-* {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
-/* Rich text editor content styling */
-[contenteditable="true"]:focus {
-  outline: none;
-}
-
-.note-editor-content p {
-  margin-bottom: 0.5rem;
-}
-
-.note-editor-content ul {
-  list-style-type: disc;
-  padding-left: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.note-editor-content ol {
-  list-style-type: decimal;
-  padding-left: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.note-editor-content h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.note-editor-content h2 {
-  font-size: 1.25rem;
+/* Headings take the serif at its one real weight */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display-face);
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-synthesis: none;
+  letter-spacing: -0.012em;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
+::selection { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Dark mode: deep green-black paper, not slate */
+.dark { color-scheme: dark; }
+.dark body { background: var(--color-slate-950); color: var(--color-slate-200); }
+.dark ::selection { background: color-mix(in oklab, var(--accent-2) 28%, transparent); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+
+/* Colour and shadow changes only. Never `all`. */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity, transform;
+  transition-timing-function: var(--ease-soft);
+  transition-duration: var(--dur-short);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rich text editor content */
+[contenteditable="true"]:focus { outline: none; }
+
+.note-editor-content p { margin-bottom: 0.5rem; }
+.note-editor-content ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+.note-editor-content ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+.note-editor-content h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.note-editor-content h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 .note-editor-content blockquote {
-  border-left: 3px solid #cbd5e1;
-  padding-left: 0.75rem;
-  font-style: italic;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
   margin: 0.5rem 0;
+  color: var(--muted);
 }
 
+/* ---------- Landing page ---------- */
+.lp { background: var(--paper); color: var(--ink-2); min-height: 100vh; }
+.dark .lp { background: var(--color-slate-950); color: var(--color-slate-200); }
+.lp-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
+.lp-rule { border-top: 1px solid var(--rule); }
+.dark .lp-rule { border-color: var(--color-slate-800); }
+
+.lp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+  border: 1px solid var(--rule-2); color: var(--ink); background: transparent; cursor: pointer;
+}
+.lp-btn:hover { background: var(--paper-2); }
+.lp-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lp-btn--primary:hover { background: var(--accent-hover); }
+.lp-btn:active { transform: translateY(1px); }
+.lp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dark .lp-btn { color: var(--color-slate-100); border-color: var(--color-slate-600); }
+.dark .lp-btn:hover { background: var(--color-slate-800); }
+.dark .lp-btn--primary { background: var(--accent-2); border-color: var(--accent-2); color: var(--color-slate-950); }
+.dark .lp-btn--primary:hover { background: var(--accent-2-hover); }
+
+.lp-link { text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 0.2em; }
+.lp-link:hover { text-decoration-color: var(--accent); }
+
+.lp h1, .lp h2, .lp h3 { color: var(--ink); text-wrap: balance; }
+.dark .lp h1, .dark .lp h2, .dark .lp h3 { color: var(--color-slate-50); }
+
+/* The notebook in the hero: ruled paper, three notes, a pinned one */
+.lp-sheet {
+  background: var(--color-white); border: 1px solid var(--rule); border-radius: 6px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--tint-moss) 31px 32px);
+}
+.dark .lp-sheet { background-color: var(--color-slate-900); border-color: var(--color-slate-700); color: var(--color-slate-200); }
+.lp-note { background: var(--color-white); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; }
+.dark .lp-note { background: var(--color-slate-900); border-color: var(--color-slate-700); color: var(--color-slate-200); }
+.lp-tab { display: inline-block; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: var(--tint-moss); color: var(--accent); font-weight: 500; }
+.lp-tab--clay { background: var(--tint-clay); color: var(--clay); }
+.dark .lp-tab { color: var(--accent-2); }
+.dark .lp-tab--clay { color: var(--clay-2); }
+
+.lp-band { background: var(--ink); color: var(--accent-ink); }
+.lp-band h2 { color: var(--accent-ink) !important; }
+.lp-band .lp-btn--primary { background: var(--accent-2); border-color: var(--accent-2); color: var(--ink); }
+.lp-band .lp-btn--primary:hover { background: var(--accent-2-hover); }
+.dark .lp-band { background: var(--color-slate-900); color: var(--color-slate-50); }
+
+.lp-cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: text-bottom; }

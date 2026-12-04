@@ -21,7 +21,7 @@ function SharedNote() {
 
   if (error)
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-red-50 to-red-100">
+      <div className="flex items-center justify-center min-h-screen bg-red-50">
         <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md text-center">
           <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <FileText className="w-8 h-8 text-red-600" />
@@ -34,7 +34,7 @@ function SharedNote() {
 
   if (!note)
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="flex items-center justify-center min-h-screen bg-slate-50">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-lg text-gray-600 font-medium">Loading your note...</p>
@@ -43,11 +43,11 @@ function SharedNote() {
     );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-12 px-4">
+    <div className="min-h-screen bg-slate-50 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header Card */}
         <div className="bg-white rounded-3xl shadow-xl overflow-hidden mb-6">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-6">
+          <div className="bg-indigo-700 px-8 py-6">
             <div className="flex items-center gap-3 mb-2">
               <Share2 className="w-6 h-6 text-white" />
               <span className="text-sm font-medium text-indigo-100">Shared Note</span>
@@ -83,7 +83,7 @@ function SharedNote() {
                   {note.tags.map((tag, index) => (
                     <span
                       key={index}
-                      className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-md"
+                      className="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-md"
                     >
                       #{tag}
                     </span>

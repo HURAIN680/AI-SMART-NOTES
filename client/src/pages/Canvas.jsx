@@ -655,7 +655,7 @@ export default function Canvas() {
             <ZoomOut className="w-4 h-4" />
           </button>
 
-          <span className="text-xs font-mono font-medium text-slate-400 px-1">
+          <span className="text-xs font-medium text-slate-400 px-1">
             {Math.round(zoom * 100)}%
           </span>
 
@@ -722,7 +722,7 @@ export default function Canvas() {
 
             {/* Live Link Sharing */}
             <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 flex items-center justify-between gap-2">
-              <div className="truncate text-xs text-slate-400 font-mono">
+              <div className="truncate text-xs text-slate-400">
                 {window.location.origin}/canvas?room=cansaas-collab
               </div>
               <button
@@ -736,7 +736,7 @@ export default function Canvas() {
 
             {/* Collaborators List */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-bold text-slate-400">
                 Active on this Board ({friends.length + 1})
               </span>
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">

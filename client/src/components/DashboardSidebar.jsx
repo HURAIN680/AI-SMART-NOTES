@@ -123,7 +123,7 @@ export default function DashboardSidebar({
                 <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                 <span>Starred</span>
               </div>
-              <span className="text-xs text-slate-400 dark:text-slate-500 font-mono font-medium">
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
                 {starredCount}
               </span>
             </button>
@@ -140,7 +140,7 @@ export default function DashboardSidebar({
                 <Archive className="w-4 h-4 text-slate-500" />
                 <span>Archive</span>
               </div>
-              <span className="text-xs text-slate-400 dark:text-slate-500 font-mono font-medium">
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
                 {archiveCount}
               </span>
             </button>
@@ -157,7 +157,7 @@ export default function DashboardSidebar({
                 <Trash2 className="w-4 h-4 text-slate-500" />
                 <span>Trash</span>
               </div>
-              <span className="text-xs text-slate-400 dark:text-slate-500 font-mono font-medium">
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
                 {trashCount}
               </span>
             </button>
@@ -199,7 +199,7 @@ export default function DashboardSidebar({
 
             <a
               href="/canvas"
-              className="w-full flex items-center justify-between px-3 py-2.5 lg:py-2 rounded-xl text-sm font-medium transition bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:from-indigo-500/20 hover:to-purple-500/20"
+              className="w-full flex items-center justify-between px-3 py-2.5 lg:py-2 rounded-xl text-sm font-medium transition bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:from-indigo-500/20 hover:to-purple-500/20"
             >
               <div className="flex items-center gap-2.5">
                 <span className="text-sm">🎨</span>
@@ -214,7 +214,7 @@ export default function DashboardSidebar({
           {/* Workspace section */}
           <div>
             <div className="flex items-center justify-between px-3 mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500">
                 Workspace
               </span>
             </div>
@@ -230,7 +230,7 @@ export default function DashboardSidebar({
                 }`}
               >
                 <div className="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">
-                  ⁕
+                  N
                 </div>
                 <span className="truncate">Cansaas</span>
               </button>
@@ -366,7 +366,7 @@ export default function DashboardSidebar({
           {/* Recent Notes Section */}
           <div>
             <div className="px-3 mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500">
                 Recent Notes
               </span>
             </div>
@@ -397,7 +397,7 @@ export default function DashboardSidebar({
         {/* User profile & Logout footer */}
         <div className="p-3.5 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/40">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 text-white font-semibold text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-semibold text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
               {userName ? userName.charAt(0).toUpperCase() : "U"}
             </div>
             <div className="min-w-0">

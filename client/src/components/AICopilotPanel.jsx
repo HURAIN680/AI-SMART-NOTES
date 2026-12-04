@@ -122,8 +122,8 @@ Step into a smarter way of working where your plans come alive effortlessly.`,
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
           <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-            <Sparkles className="w-4 h-4 animate-pulse" />
-            <span className="font-semibold text-sm tracking-wide">Answer & Copilot</span>
+            <Sparkles className="w-4 h-4" />
+            <span className="font-semibold text-sm">Answer & Copilot</span>
           </div>
           <button
             onClick={onClose}
@@ -148,7 +148,7 @@ Step into a smarter way of working where your plans come alive effortlessly.`,
 
           {/* AI Answer Card */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
               <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
               <span>AI Response</span>
             </div>
@@ -196,7 +196,7 @@ Step into a smarter way of working where your plans come alive effortlessly.`,
 
           {/* Quick Prompts */}
           <div className="space-y-2 pt-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-bold text-slate-400">
               Suggested Prompts
             </span>
             <div className="space-y-1.5">
